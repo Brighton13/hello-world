@@ -1,6 +1,6 @@
 // Background service worker for handling API calls and notifications
 let legitimateDomainsDB = {};
-let openRouterAPIKey = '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';
+let openRouterAPIKey = '';
 let apiCallQueue = [];
 let isProcessingQueue = false;
 let cache = new Map(); // Simple in-memory cache
