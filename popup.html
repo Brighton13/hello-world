@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 350px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        h1 {
+            font-size: 18px;
+            margin: 0;
+            color: #333;
+        }
+
+        .status-card {
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .current-site {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .trust-score {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .score-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            flex-grow: 1;
+            margin: 0 10px;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: #28a745;
+            border-radius: 5px;
+            width: 0%;
+        }
+
+        .features {
+            margin-top: 15px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .feature-icon {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <span class="logo">🛡️</span>
+        <h1>LinkGuard AI</h1>
+    </div>
+
+    <div class="status-card">
+        <div class="current-site" id="currentSite">Loading...</div>
+        <div class="trust-score">
+            <span>Trust Score:</span>
+            <div class="score-bar">
+                <div class="score-fill" id="trustScoreFill" style="width: 0%"></div>
+            </div>
+            <span id="trustScore">0%</span>
+        </div>
+
+        <div class="api-status" id="apiStatus">
+            <span class="status-indicator" id="apiIndicator"></span>
+            <span id="apiStatusText">OpenRouter: Checking...</span>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span>AI-powered link verification</span>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span>Typosquatting detection</span>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span>Real-time phishing alerts</span>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">✓</span>
+            <span>Hover preview with trust score</span>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-value" id="linksScanned">0</div>
+            <div class="stat-label">Links Scanned</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value" id="threatsBlocked">0</div>
+            <div class="stat-label">Threats Blocked</div>
+        </div>
+        <div class="stat">
+            <div class="stat-value" id="trustedSites">0</div>
+            <div class="stat-label">Trusted Sites</div>
+        </div>
+    </div>
+    <!-- <div class="section">
+        <h2>OpenRouter AI Settings</h2>
+        <div class="option-row">
+            <label>OpenRouter API Key:</label>
+            <input type="password" id="openRouterApiKey" placeholder="Enter your OpenRouter API key">
+        </div>
+        <div class="info-text">Get your API key from <a href="https://openrouter.ai/keys"
+                target="_blank">OpenRouter.ai</a></div>
+
+        <div class="option-row">
+            <label>AI Model:</label>
+            <select id="aiModel">
+                <option value="arcee-ai/trinity-large-preview:free">Arcee Trinity (Free)</option>
+                <option value="mistralai/mistral-7b-instruct:free">Mistral 7B (Free)</option>
+                <option value="google/gemma-2-9b-it:free">Gemma 2 9B (Free)</option>
+                <option value="meta-llama/llama-3.2-3b-instruct:free">Llama 3.2 3B (Free)</option>
+                <option value="openai/gpt-3.5-turbo">GPT-3.5 Turbo (Paid)</option>
+            </select>
+        </div>
+    </div> -->
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
